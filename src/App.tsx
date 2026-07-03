@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import VoiceRecorder, { type VoiceState } from './components/VoiceRecorder'
+import ChatPage from './pages/ChatPage'
 
 const presets = [
   {
@@ -42,8 +43,13 @@ const presets = [
 export default function App() {
   const [text, setText] = useState('')
   const [voiceState, setVoiceState] = useState<VoiceState>('idle')
+  const [signedIn, setSignedIn] = useState(false)
 
   const isVoiceActive = voiceState !== 'idle'
+
+  if (signedIn) {
+    return <ChatPage />
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-white text-[#0a0a0a] font-sans">
@@ -63,7 +69,10 @@ export default function App() {
           </svg>
         </button>
 
-        <button className="flex items-center justify-center h-9 px-4 rounded-full bg-[#171717] text-[#fafafa] text-sm font-medium hover:bg-[#333] transition-colors">
+        <button
+          onClick={() => setSignedIn(true)}
+          className="flex items-center justify-center h-9 px-4 rounded-full bg-[#171717] text-[#fafafa] text-sm font-medium hover:bg-[#333] transition-colors"
+        >
           Sign in
         </button>
       </nav>
@@ -119,6 +128,7 @@ export default function App() {
                       onStateChange={setVoiceState}
                     />
                     <button
+                      onClick={() => text.trim() && setSignedIn(true)}
                       className={`flex items-center justify-center w-8 h-8 rounded-full transition-colors ${
                         text.trim()
                           ? 'bg-[#171717] text-white hover:bg-[#333] cursor-pointer'
